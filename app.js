@@ -48,7 +48,7 @@ $("authForm").addEventListener("submit",async e=>{
  if(mode==="signup"&&!result.data.session){setNotice("Account created. Check your email to confirm, then log in.");return;}
  setNotice(mode==="signup"?"Account created.":"You are logged in.");await refreshAuth();await loadListings();setTimeout(()=>authDialog(false),700);
 });
-$("googleAuth").addEventListener("click",async()=>{setNotice("Opening Google sign-in…");const {error}=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});if(error)setNotice(error.message,true);});
+$("googleAuth").disabled=true;$("googleAuth").textContent="Google sign-in — setup pending";
 supabase.auth.onAuthStateChange(()=>{refreshAuth();});
 ["searchInput","typeFilter","rarityFilter","sortFilter"].forEach(id=>$(id).addEventListener(id==="searchInput"?"input":"change",render));
 $("categoryRow").addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("selected",c===b));render();});
