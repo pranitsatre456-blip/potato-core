@@ -1,27 +1,28 @@
 # TradeFinder
 
-A dark, responsive Blox Fruits trade-discovery website prototype.
+A responsive, dark Blox Fruits trade-discovery website. This project is a separate static website in this repository; it does not run through or modify the Potato Core Discord bot.
 
-## Current build
-- Responsive landing page and marketplace
-- Search by item, trader or wanted offer
-- Filters for listing type, rarity and category
-- Create-listing preview (stored in browser memory only)
-- Example listings clearly marked as demo content
+## Connected features
+- Supabase email/password signup and login
+- Live public listing feed from Supabase
+- Authenticated listing creation
+- Private one-to-one conversations
+- Realtime message updates
+- Search and category/type/rarity filters
+- Example listings clearly marked as examples
 
-## Run
-Open `index.html` in a browser, or deploy this repository as a static site.
+## Hosting
+The website entry point is `index.html`. Deploy the repository root as a static site (for example, a Vercel project with no build command and output directory set to `.`).
 
-## Important status
-This is the frontend prototype only. Listings are not shared between visitors. Login, Google OAuth, database storage, real-time private messages, notifications, moderation tools and server-side validation are not connected yet.
+## Supabase
+The browser uses the project URL and a Supabase publishable key from `supabase-config.js`. A publishable key is intended for browser use; Row Level Security must remain enabled. Never place a secret key, service-role key, database password or OAuth client secret in browser code or GitHub.
 
-## Planned production architecture
-- Supabase Auth: email/password and Google sign-in
-- Supabase Postgres: profiles, listings, reports and conversations
-- Supabase Realtime: private chat and notifications
-- Vercel: hosting and deployment
+## Not yet ready for public launch
+- Google OAuth is not configured yet; email/password is the available sign-in method.
+- Private chat, account creation and listings need end-to-end testing with two separate accounts.
+- Add moderation review, abuse controls and rate limits before broad public launch.
+- Set the final hosted URL in Supabase Auth redirect settings.
+- Configure email confirmation and CAPTCHA / auth rate limits.
+- Keep the Supabase migration history aligned with the database.
 
-Before production, configure row-level security for every user-owned table, validate all inputs server-side, rate-limit listing and messaging actions, and add report/block/moderation flows. Never request Roblox passwords, session cookies or account credentials. TradeFinder is an independent community project and is not affiliated with Roblox or Blox Fruits.
-
-## Deploy
-Import this repository into a hosting provider that supports static sites and publish the repository root. The entry point is `index.html`.
+Never request Roblox passwords, session cookies or account access. Do not support account sales or real-money trading. TradeFinder is independent and is not affiliated with Roblox or Blox Fruits.
