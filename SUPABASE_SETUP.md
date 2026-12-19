@@ -1,27 +1,39 @@
-# TradeFinder backend setup
+# TradeFinder — Supabase and deployment notes
 
-## Supabase setup (required before real accounts and chat work)
+## Project
+- Supabase project: TradeFinder
+- URL: https://qnizeuumooluzchzwrnl.supabase.co
+- Region: ap-south-1
 
-1. Create a Supabase project at https://supabase.com/dashboard.
-2. Open **SQL Editor** in the project.
-3. Open `supabase/schema.sql` from this repository, copy the full SQL and run it.
-4. In **Project Settings -> API**, copy the Project URL and the **anon/public** key.
-5. Do not share or commit the service-role key. It bypasses Row Level Security.
-6. In **Authentication -> URL Configuration**, set your deployed website URL as the Site URL and add its callback URL to Redirect URLs.
-7. Enable Google only after configuring OAuth credentials in Google Cloud and Supabase Auth.
+The browser configuration is in `supabase-config.js`. It contains only the project's public publishable key. Never commit a secret/service-role key, database password, or OAuth client secret.
 
-## Current status
+## Authentication
+Email/password sign-up and login are wired to Supabase Auth. New accounts receive a profile through the existing `on_auth_user_created` trigger.
 
-The frontend prototype is not connected to Supabase yet. This schema creates the initial data model and row-level security policies for profiles, public trade listings, private conversations/messages, blocks and user-submitted reports. It does not create a moderator dashboard or automatically review reports.
+Google sign-in is not enabled yet. To enable it, configure a Google OAuth web client in Google Cloud, then enter the client ID and client secret in Supabase Authentication → Sign In / Providers → Google. Add the final website URL to Supabase Authentication → URL Configuration. Do not put the Google client secret in this repository.
 
-After the project is created, the Project URL and anon/public key are needed to connect the browser client. The anon key is designed for browser use only when Row Level Security is enabled. Never provide a service-role key.
+## Website deployment
+Import `pranitsatre456-blip/potato-core` into Vercel. Configure it as a static site:
+- Framework preset: Other
+- Build command: leave empty
+- Output directory: .
+- Root directory: /
 
-## Safety and production checklist
+After deployment, set the Vercel URL as the Supabase Site URL and add it to Redirect URLs. The repo also contains a Discord bot entry point; do not configure Vercel to run `index.js` as a server function. The website entry point is `index.html`.
 
-- Do not request Roblox passwords, cookies, session tokens or account access.
-- Do not support account sales or real-money trading.
-- Keep conversations restricted to their two participants.
-- Add moderation review, rate limits, spam controls and account-abuse handling before opening to the public.
-- Enable email confirmation and configure CAPTCHA/rate limits in Supabase Auth.
-- Test all RLS policies with separate test accounts before launch.
-- TradeFinder is independent and is not affiliated with Roblox or Blox Fruits.
+## Current connected features
+- Email/password account creation and login
+- Public listing feed and authenticated listing creation
+- Inbox, one-to-one conversations and realtime message updates
+- Search and listing filters
+
+## Testing before launch
+Use two separate test accounts to verify that:
+1. Each account can register, log in and see a profile.
+2. A signed-in user can create a listing and other visitors can see it.
+3. One user can contact another user from a real listing.
+4. Only the two conversation participants can read the messages.
+5. Blocking prevents new messages.
+6. Users cannot edit or delete another user's listing.
+
+The database has RLS enabled on all six public tables. This is not a substitute for full end-to-end security testing. Never request Roblox passwords, cookies, session tokens or account access. No account sales or real-money trading.
