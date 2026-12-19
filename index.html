@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="TradeFinder — discover Blox Fruits trades, compare offers and connect with traders.">
+  <title>TradeFinder — Find your next trade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TradeFinder home"><span class="brand-mark">T</span><span>trade<span class="brand-accent">finder</span></span></a>
+    <nav class="nav-links"><a class="active" href="#market">Marketplace</a><a href="#how">How it works</a></nav>
+    <div class="header-actions"><button class="icon-btn" id="themeHint" aria-label="Notifications">◌</button><button class="btn btn-primary" id="openCreate">＋ Create listing</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> THE COMMUNITY TRADE HUB</div>
+        <h1>Your next W trade<br><span>starts here.</span></h1>
+        <p>Find players, compare offers and make your next Blox Fruits trade with confidence.</p>
+        <div class="hero-actions"><a class="btn btn-primary btn-large" href="#market">Explore trades <span>↗</span></a><button class="btn btn-ghost btn-large" id="heroCreate">＋ Post a trade</button></div>
+        <div class="hero-proof"><div class="avatar-stack"><i>R</i><i>K</i><i>M</i><i>＋</i></div><span>A better way to find your trade</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="glow-core">✦</div><div class="float-card float-top"><span class="mini-icon purple">◆</span><div><b>Trade found</b><small>Matching offer nearby</small></div><span class="check">✓</span></div><div class="fruit-card"><div class="fruit-symbol">🍈</div><span>MYTHICAL</span><b>Trade smarter.</b></div><div class="float-card float-bottom"><span class="mini-icon green">↗</span><div><b>New listing</b><small>Just posted · Worldwide</small></div></div></div>
+    </section>
+    <section class="stats-strip"><div><strong>01</strong><span>Find an offer</span></div><div><strong>02</strong><span>Compare trades</span></div><div><strong>03</strong><span>Connect directly</span></div><div class="stats-note">BUILT FOR THE COMMUNITY <span>✦</span></div></section>
+    <section class="market-section" id="market">
+      <div class="section-heading"><div><div class="eyebrow">THE MARKETPLACE</div><h2>Find your trade.</h2><p>Browse community offers and discover your next deal.</p></div><button class="btn btn-outline" id="openCreate2">＋ Create listing</button></div>
+      <div class="market-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search fruits, items or players..."></label><select id="typeFilter" aria-label="Trade type"><option value="all">All trades</option><option value="looking">Looking for</option><option value="offering">Offering</option></select><select id="rarityFilter" aria-label="Rarity"><option value="all">All rarities</option><option>Mythical</option><option>Legendary</option><option>Rare</option><option>Uncommon</option></select><select id="sortFilter" aria-label="Sort listings"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+      <div class="category-row" id="categoryRow"><button class="chip selected" data-category="All">All items</button><button class="chip" data-category="Fruits">🍈 Fruits</button><button class="chip" data-category="Gamepasses">✧ Gamepasses</button><button class="chip" data-category="Items">⚔ Items</button><button class="chip" data-category="Other">Other</button></div>
+      <div class="listing-grid" id="listingGrid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No trades found</h3><p>Try another search or category.</p><button class="btn btn-outline" id="clearFilters">Clear filters</button></div>
+      <p class="demo-note"><span>ⓘ</span> Preview listings are examples. Real accounts, publishing and messaging will be connected in the next build stage.</p>
+    </section>
+    <section class="how-section" id="how"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Three steps. Better trades.</h2><div class="steps"><article><span>01</span><div class="step-icon">⌕</div><h3>Explore</h3><p>Search offers by item, rarity or what another player needs.</p></article><article><span>02</span><div class="step-icon">⇄</div><h3>Compare</h3><p>Check what each trader wants before you reach out.</p></article><article><span>03</span><div class="step-icon">↗</div><h3>Connect</h3><p>Contact the other player and arrange an in-game trade safely.</p></article></div></section>
+    <section class="cta"><div><div class="eyebrow">YOUR NEXT TRADE IS OUT THERE</div><h2>Ready to find it?</h2><p>Put your offer in front of the community.</p></div><button class="btn btn-primary btn-large" id="ctaCreate">Create a listing ↗</button></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">T</span><span>trade<span class="brand-accent">finder</span></span></a><span>Community-made trading discovery. Not affiliated with Roblox or Blox Fruits.</span><span>© 2026 TradeFinder</span></footer>
+  <dialog id="createDialog"><form id="listingForm"><div class="modal-head"><div><div class="eyebrow">JOIN THE MARKETPLACE</div><h2>Create a listing</h2></div><button type="button" class="close-btn" id="closeCreate" aria-label="Close">×</button></div><label>Listing type<select id="newType"><option value="offering">I am offering</option><option value="looking">I am looking for</option></select></label><label>Item name<input id="newItem" maxlength="40" placeholder="e.g. Dragon" required></label><label>What do you want in return?<input id="newWant" maxlength="80" placeholder="e.g. Kitsune + adds" required></label><label>Category<select id="newCategory"><option>Fruits</option><option>Gamepasses</option><option>Items</option><option>Other</option></select></label><label>Rarity<select id="newRarity"><option>Mythical</option><option>Legendary</option><option>Rare</option><option>Uncommon</option></select></label><p class="form-warning">Demo only: this listing stays in this browser and is not visible to other players yet. Never share your Roblox password or account details.</p><button class="btn btn-primary submit-btn" type="submit">Preview listing</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
